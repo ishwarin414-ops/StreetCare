@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreetCare | Smart Streetlight Reporting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="#" class="brand">
+      <span class="brand-icon">✦</span>
+      <span>Street<span>Care</span></span>
+    </a>
+    <span class="top-note">SMARTER STREETS. SAFER COMMUNITIES.</span>
+    <span class="live-label"><i></i> Community Portal</span>
+  </div>
+
+  <main class="container">
+
+    <!-- AUTHENTICATION -->
+    <section id="authSection" class="auth-layout">
+      <div class="hero-panel">
+        <span class="eyebrow">A BRIGHTER TOMORROW STARTS HERE</span>
+        <h1>Light up your<br><span>neighbourhood.</span></h1>
+        <p>See a faulty streetlight? Report it in seconds. Help make every street safer, brighter and better connected.</p>
+
+        <div class="hero-stat">
+          <div class="hero-stat-icon">☼</div>
+          <div>
+            <strong>One report can make a difference.</strong>
+            <small>Connect citizens with local repair teams.</small>
+          </div>
+        </div>
+        <div class="hero-bottom">YOUR CITY. YOUR VOICE. YOUR STREET.</div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-heading">
+          <span class="eyebrow">WELCOME TO STREETCARE</span>
+          <h2 id="authTitle">Sign in</h2>
+          <p id="authSubtitle">Access your community dashboard.</p>
+        </div>
+
+        <form id="registerForm" class="hidden">
+          <label>Full name</label>
+          <input id="regName" type="text" placeholder="Enter your name" required>
+
+          <label>Email address</label>
+          <input id="regEmail" type="email" placeholder="name@example.com" required>
+
+          <label>Password</label>
+          <input id="regPassword" type="password" minlength="8" placeholder="At least 8 characters" required>
+
+          <button class="primary-btn" type="submit">Create account →</button>
+        </form>
+
+        <form id="loginForm">
+          <label>Email address</label>
+          <input id="loginEmail" type="email" placeholder="name@example.com" required>
+
+          <label>Password</label>
+          <input id="loginPassword" type="password" placeholder="Enter password" required>
+
+          <button class="primary-btn" type="submit">Sign in →</button>
+        </form>
+
+        <p id="authMessage" class="message"></p>
+
+        <p class="switch-text" id="switchText">
+          New to StreetCare?
+          <button type="button" id="switchAuth">Create an account</button>
+        </p>
+
+        <div class="demo-note">
+          <strong>Project demo accounts</strong>
+          Admin: admin@streetcare.com<br>
+          Password: Admin@123
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN DASHBOARD -->
+    <section id="dashboard" class="hidden">
+
+      <div class="welcome-row">
+        <div>
+          <span class="eyebrow">COMMUNITY MANAGEMENT</span>
+          <h1 id="welcomeTitle">Welcome back!</h1>
+          <p id="welcomeSubtitle">Manage your streetlight reports.</p>
+        </div>
+        <button id="logoutBtn" class="outline-btn">↗ Sign out</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>Total reports</span>
+          <strong id="totalCount">0</strong>
+          <small>All complaints</small>
+        </div>
+        <div class="stat-card">
+          <span>Reported</span>
+          <strong id="reportedCount">0</strong>
+          <small>Awaiting action</small>
+        </div>
+        <div class="stat-card">
+          <span>In progress</span>
+          <strong id="progressCount">0</strong>
+          <small>Repair underway</small>
+        </div>
+        <div class="stat-card">
+          <span>Resolved</span>
+          <strong id="resolvedCount">0</strong>
+          <small>Successfully repaired</small>
+        </div>
+      </div>
+
+      <!-- CITIZEN VIEW -->
+      <section id="citizenView" class="hidden">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">CITIZEN SERVICES</span>
+            <h2>Report a streetlight fault</h2>
+            <p>Share the details and help us identify the problem.</p>
+          </div>
+        </div>
+
+        <div class="report-layout">
+          <form id="reportForm" class="panel report-form">
+            <label>Type of fault</label>
+            <select id="faultType" required>
+              <option value="">Select fault type</option>
+              <option>Light not working</option>
+              <option>Flickering light</option>
+              <option>Damaged pole</option>
+              <option>Broken wiring</option>
+              <option>Other</option>
+            </select>
+
+            <label>Problem description</label>
+            <textarea id="description" rows="4" placeholder="Describe the streetlight problem..." required></textarea>
+
+            <label>Street address / area</label>
+            <input id="address" placeholder="Street name, area, city" required>
+            <label>Nearby landmark</label>
+            <input id="landmark" type="text" placeholder="Near bus stop, school, shop..." required>
+            <label>Contact number</label>
+            <input id="phone" type="tel" placeholder="Enter your mobile number" required>
+            <small class="hint">The municipal officer and assigned repair worker can use this number to contact you.</small>
+            <label>Upload streetlight photograph</label>
+            <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+            <small class="hint">JPG, PNG or WEBP. Maximum size: 5 MB.</small>
+
+            <div class="gps-box">
+              <div>
+                <strong>GPS location</strong>
+                <small id="gpsText">Location not captured yet.</small>
+              </div>
+              <button type="button" id="gpsBtn" class="gps-btn">◎ Locate me</button>
+            </div>
+
+            <input type="hidden" id="latitude">
+            <input type="hidden" id="longitude">
+
+            <button type="submit" class="primary-btn">Submit fault report →</button>
+            <p id="reportMessage" class="message"></p>
+          </form>
+
+          <div class="panel side-info">
+            <div class="side-icon">☼</div>
+            <h3>Your report matters.</h3>
+            <p>Every submitted report helps municipal teams identify streetlight problems and plan repair work.</p>
+            <div class="info-line"><span>01</span> Capture a clear photograph</div>
+            <div class="info-line"><span>02</span> Provide the correct location</div>
+            <div class="info-line"><span>03</span> Track your complaint ID</div>
+            <div class="info-note">Your reports are visible in your personal complaint history.</div>
+          </div>
+        </div>
+
+        <div class="section-heading history-heading">
+          <div>
+            <span class="eyebrow">YOUR ACTIVITY</span>
+            <h2>My reports</h2>
+            <p>Track the progress of your complaints.</p>
+          </div>
+          <button class="outline-btn" id="refreshBtn">↻ Refresh</button>
+        </div>
+        <div id="myReports" class="reports-grid"></div>
+      </section>
+
+      <!-- ADMIN VIEW -->
+      <section id="adminView" class="hidden">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">MUNICIPAL CONTROL CENTRE</span>
+            <h2>Complaint management</h2>
+            <p>Review reports and coordinate streetlight repairs.</p>
+          </div>
+          <button class="outline-btn" id="adminRefresh">↻ Refresh data</button>
+        </div>
+
+        <div class="filter-row">
+          <input id="searchBox" placeholder="Search complaint ID or area...">
+          <select id="statusFilter">
+            <option value="All">All statuses</option>
+            <option>Reported</option>
+            <option>Dispatched</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+          </select>
+        </div>
+
+        <div id="adminReports" class="reports-grid"></div>
+      </section>
+
+      <!-- WORKER VIEW -->
+      <section id="workerView" class="hidden">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">FIELD OPERATIONS</span>
+            <h2>My assigned tasks</h2>
+            <p>View and update your assigned repair jobs.</p>
+          </div>
+        </div>
+        <div id="workerReports" class="reports-grid"></div>
+      </section>
+
+    </section>
+  </main>
+
+  <footer>
+    <strong>StreetCare</strong> · Building safer and brighter communities.
+    <span>SMART CIVIC SOLUTION · 2026</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
